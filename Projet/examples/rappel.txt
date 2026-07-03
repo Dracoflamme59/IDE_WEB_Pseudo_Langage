@@ -1,0 +1,80 @@
+Structure générale d’un programme : 
+        DEBUT
+            instructions...
+        FIN
+
+Types supportés : 
+| Type      | Exemple              | Description          |
+| ---       | ---                  | ---                  |
+| ENTIER    | 12                   | Nombre entier        |
+| REEL      | 3.14                 | Nombre réel          |
+| BOOLEEN   | VRAI / FAUX          | Booléen              |
+| CARACTERE | 'A'                  | Un seul caractère    |
+| CHAINE    | "Bonjour"            | Chaîne de caractères |
+| TABLEAU   | tableau[1..10]       | Tableau 1D           |
+| TABLEAU2D | tableau[1..10, 1..5] | Tableau 2D           |
+
+Declaration : 
+VAR x : ENTIER
+VAR nom : CHAINE
+VAR t : TABLEAU[1..10] DE ENTIER
+VAR mat : TABLEAU[1..5, 1..5] DE REEL
+
+Affectation : 
+x <- 5
+nom <- "Alice"
+t[3] <- 42
+
+Entrées/Sorties : 
+LIRE x
+LIRE nom
+ECRIRE x
+ECRIRE "Bonjour"
+ECRIRE "Résultat : ", x
+
+Conditions : 
+SI x > 10 ALORS
+    ECRIRE "Grand"
+SINON
+    ECRIRE "Petit"
+FINSI
+
+Boucles : 
+TANTQUE x < 10 FAIRE
+    x <- x + 1
+FINTANTQUE
+
+POUR i DE 1 A 10 FAIRE
+    ECRIRE i
+FINPOUR
+
+POUR i DE 1 A 10 PAS 2 FAIRE
+
+
+Fonctions et Procédures : 
+
+PROCEDURE AfficherMessage(msg : CHAINE)
+DEBUT
+    ECRIRE msg
+FINPROCEDURE
+
+FONCTION carre(x : ENTIER) : ENTIER
+DEBUT
+    RETOURNER x * x
+FINFONCTION
+
+AfficherMessage("Hello")
+y <- carre(5)
+
+Opérateurs : 
++  -  *  /  MOD
+
+Comparaison : 
+=  <>  <  >  <=  >=
+
+Logiques: 
+ET OU NON
+
+Commentaire : 
+#Ceci est un Commentairee
+

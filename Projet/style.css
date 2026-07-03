@@ -1,0 +1,255 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "JetBrains Mono", Consolas, monospace;
+}
+
+body {
+    background: #313131;
+    color: #e5e7eb;
+    min-height: 100vh;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: radial-gradient(circle at top left, #313131, #313131);
+    border-bottom: 1px solid #dae0ec;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+#run-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #f9fafb;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+}
+
+.app-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+    padding: 10px;
+    flex: 1;
+    min-height: 0;
+}
+
+.editor-section,
+.io-section {
+    background: #424242;
+    border-radius: 12px;
+    border: 1px solid #363636;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.editor-wrapper {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0;
+    height: 100%;
+    min-height: 70vh;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #313131;
+    background: #252525;
+}
+
+.line-numbers {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 14px 12px;
+    min-width: 3.5rem;
+    text-align: right;
+    color: #fcfdff;
+    background: #404041;
+    border-right: 1px solid #070707;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    user-select: none;
+    overflow: hidden;
+    white-space: pre;
+}
+
+.syntax-highlighting {
+    position: absolute;
+    top: 0;
+    left: 3.5rem;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 14px;
+    color: #414750;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.syntax-highlighting .kw {
+    color: #22c55e;
+    font-weight: 700;
+}
+
+.syntax-highlighting .str {
+    color: #f97316;
+}
+
+.syntax-highlighting .num {
+    color: #38bdf8;
+}
+
+.syntax-highlighting .bool {
+    color: #facc15;
+    font-weight: 700;
+}
+
+.syntax-highlighting .op {
+    color: #c084fc;
+}
+
+.syntax-highlighting .id {
+    color: #e5e7eb;
+}
+
+.syntax-highlighting .comment {
+    color: #64748b;
+    font-style: italic;
+}
+
+#editor {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    min-height: 70vh;
+    height: 100%;
+    resize: vertical;
+    padding: 14px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #e5e7eb;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    overflow: auto;
+    outline: none;
+    tab-size: 4;
+    white-space: pre;
+    caret-color: #22c55e;
+}
+
+#editor::selection {
+    background: rgba(34, 197, 94, 0.25);
+}
+
+#editor:focus {
+    outline: 2px solid #22c55e;
+    outline-offset: 2px;
+}
+
+
+/* Console */
+
+.console {
+    background: #323233;
+    border-radius: 10px;
+    border: 1px solid #0a0a0a;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 72px);
+    margin-bottom: 10px;
+}
+
+.console-header {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #9ca3af;
+    background: linear-gradient(90deg, #323233, #020617);
+    border-bottom: 1px solid #2a2b2c;
+}
+
+#output {
+    flex: 1;
+    padding: 10px;
+    font-size: 0.85rem;
+    color: #e5e7eb;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+
+/* Input area */
+
+.input-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+}
+
+#input-field {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid #1f2937;
+    background: #363636;
+    color: #e5e7eb;
+}
+
+#input-field:focus,
+#run-btn:focus,
+#send-input:focus {
+    outline: 2px solid #22c55e;
+    outline-offset: 2px;
+}
+
+#send-input {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #1f2937;
+    cursor: pointer;
+    background: #111827;
+    color: #e5e7eb;
+}
+
+#send-input:hover,
+#run-btn:hover {
+    filter: brightness(1.08);
+}
+
+@media (max-width: 960px) {
+    .app-main {
+        grid-template-columns: 1fr;
+    }
+    #editor {
+        min-height: 48vh;
+    }
+    .console {
+        height: auto;
+        min-height: 40vh;
+    }
+}

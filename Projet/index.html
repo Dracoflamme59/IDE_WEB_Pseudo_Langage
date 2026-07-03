@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>IDE Web</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <script type="module" src="web-main.js"></script>
+</head>
+
+<body>
+    <div class="app">
+        <header class="app-header">
+            <h1>IDE Web</h1>
+            <button id="run-btn">Exécuter</button>
+        </header>
+
+        <main class="app-main">
+            <section class="editor-section">
+                <div class="editor-wrapper">
+                    <pre id="line-numbers" class="line-numbers" aria-hidden="true"></pre>
+                    <pre id="syntax-highlighting" class="syntax-highlighting" aria-hidden="true"></pre>
+                    <textarea id="editor" spellcheck="false" aria-label="Code source"></textarea>
+                </div>
+            </section>
+
+            <section class="io-section">
+                <div class="console">
+                    <div class="console-header">Console</div>
+                    <pre id="output"></pre>
+                </div>
+
+                <div class="input-area">
+                    <label for="input-field">Entrée (LIRE) :</label>
+                    <input id="input-field" type="text" />
+                    <button id="send-input">Envoyer</button>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
