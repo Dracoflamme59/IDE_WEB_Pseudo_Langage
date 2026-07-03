@@ -17,9 +17,6 @@ function ask(question) {
     });
 }
 
-// Lire le code source depuis un fichier
-const code = fs.readFileSync("C:/Users/benja/Documents/Semestre 2/Projet Stage/Projet/test.pseudo", "utf8");
-
 // Etape 1: Lexer
 const lexer = new Lexer(code);
 const tokens = lexer.tokenize();
